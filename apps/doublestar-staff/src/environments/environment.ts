@@ -1,9 +1,5 @@
 export const environment = {
   production: true,
-
-  apiBaseUrl:
-    'https://api.doublestar.example.com/api/v1',
-
-  turnstileSiteKey:
-    'REPLACE-WITH-YOUR-REAL-CLOUDFLARE-SITE-KEY',
+  apiBaseUrl: 'https://doublestar-api.onrender.com/api/v1',
+  turnstileSiteKey: '1x00000000000000000000AA',
 };
