@@ -17,7 +17,7 @@ describe('authInterceptor', () => {
       providers: [
         provideHttpClient(withInterceptors([authInterceptor])),
         provideHttpClientTesting(),
-        { provide: API_BASE_URL, useValue: '' },
+        { provide: API_BASE_URL, useValue: '/api/v1' },
       ],
     });
 
@@ -79,7 +79,6 @@ describe('authInterceptor', () => {
     const retriedRequest = httpMock.expectOne('/api/v1/customers');
     expect(retriedRequest.request.headers.get('Authorization')).toBe('Bearer new-token');
     retriedRequest.flush({ success: true, data: [], errors: null });
-
-    expect(result).toEqual([]);
+    expect(result).toEqual({ success: true, data: [], errors: null });
   });
 });
